@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MusicLife — Bosh sahifa</title>
+  <meta name="description" content="MusicLife — sizning onlayn musiqa sahifangiz. Top qo'shiqlar, yangi treklar, va chiroyli pleer." />
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* MusicLife — oddiy, tushunarli va chiroyli CSS (o'zbekcha izohlar bilan) */
+    :root{
+      --bg:#0f1226; --card:#0f1530; --muted:#9aa0b4; --accent:#6c5ce7; --glass:rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.06);
+      --radius:14px; --maxw:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#0b0d1a);color:#e9eef8;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;font-smooth:antialiased}
+    a{color:inherit}
+
+    .wrap{max-width:var(--maxw);margin:28px auto;padding:28px;}
+
+    /* HEADER */
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#a78bfa);display:grid;place-items:center;font-weight:700;color:white}
+    .title{font-size:20px;font-weight:700}
+    .subtitle{font-size:12px;color:var(--muted)}
+
+    /* SEARCH */
+    .controls{display:flex;gap:12px;align-items:center}
+    .search{background:var(--glass);border:1px solid var(--glass-2);padding:8px 12px;border-radius:12px;display:flex;align-items:center;gap:8px}
+    .search input{background:transparent;border:0;color:inherit;outline:none;width:220px}
+    .btn{background:linear-gradient(180deg,var(--accent),#5a4de0);padding:8px 12px;border-radius:10px;border:none;color:white;font-weight:600;cursor:pointer}
+    .secondary{background:transparent;border:1px solid var(--glass-2);padding:8px 10px;border-radius:10px;color:var(--muted);cursor:pointer}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:18px;align-items:center;margin-bottom:22px}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(0,0,0,0.05));padding:20px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,0.6);}
+    .hero h1{margin:0;font-size:28px}
+    .hero p{color:var(--muted);margin:8px 0 16px}
+    .hero .hero-controls{display:flex;gap:10px}
+
+    /* SIDEBAR PLAYLISTS */
+    .sidebar{background:var(--card);padding:16px;border-radius:14px;height:100%}
+    .playlist-item{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;margin-bottom:8px}
+    .playlist-item img{width:52px;height:52px;border-radius:8px;object-fit:cover}
+    .playlist-item .meta{font-size:13px}
+    .playlist-item .meta small{display:block;color:var(--muted)}
+
+    /* TRACK GRID */
+    .tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+    .track{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.04));padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center}
+    .cover{width:72px;height:72px;border-radius:10px;flex-shrink:0;object-fit:cover}
+    .meta{flex:1}
+    .meta h4{margin:0 0 6px;font-size:15px}
+    .meta p{margin:0;color:var(--muted);font-size:13px}
+    .actions{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+    .play-btn{background:transparent;border:1px solid var(--glass-2);padding:8px;border-radius:10px;color:var(--muted);cursor:pointer}
+
+    /* GLOBAL PLAYER (footer-like) */
+    .player{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:var(--maxw);width:calc(100% - 56px);background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(0,0,0,0.06));padding:12px;border-radius:12px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+    .player .now{display:flex;gap:10px;align-items:center}
+    .player .now img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+    .player .info{min-width:220px}
+    .player .controls{display:flex;gap:8px;align-items:center}
+    .progress{flex:1;margin:0 10px}
+    input[type="range"]{width:100%}
+
+    /* RESPONSIVE */
+    @media (max-width:980px){.hero{grid-template-columns:1fr 300px}.tracks{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.wrap{padding:16px}.hero{grid-template-columns:1fr}.tracks{grid-template-columns:1fr}.controls .search input{width:120px}.player{width:calc(100% - 32px);left:16px;transform:none}}
+
+    /* Small utility */
+    .muted{color:var(--muted)}
+    .sm{font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand" aria-hidden>
+        <div class="logo" aria-hidden><alt="muziclife"></div>
+        <div>
+          <div class="title">MuzicLife</div>
+          <div class="subtitle">Hayoting musiqaga to'lsin</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search" role="search" aria-label="Track qidiruvi">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <input id="q" placeholder="Qo'shiq yoki artist qidirish..." aria-label="Qo'shiq yoki artist qidirish" />
+        </div>
+        <button class="btn" id="uploadBtn">Qo'shiq yuklash</button>
+        <button class="secondary" id="signin">Kirish</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <h1>MusicLife bilan yangilarni toping</h1>
+          <p>Eng so'nggi treklar, tanlangan playlistlar va chiroyli pleer — barchasi bir joyda.</p>
+          <div class="hero-controls">
+            <button class="btn" id="startPlay">Play Top 10</button>
+            <button class="secondary" id="explore">Kategoriyalar</button>
+          </div>
+
+          <div style="margin-top:18px;color:var(--muted);font-size:13px">
+            <strong>Yangi: </strong> <span id="newList" class="muted">—</span>
+          </div>
+        </div>
+
+        <aside class="sidebar" aria-label="Eng mashhur playlistlar">
+          <h3 style="margin-top:0;margin-bottom:12px">Mashhur playlistlar</h3>
+          <div id="playlists"></div>
+        </aside>
+      </section>
+
+      <section>
+        <h3 style="margin:8px 0 12px">Top Treklar</h3>
+        <div class="tracks" id="tracks"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Global player -->
+  <div class="player" role="region" aria-label="Global audio player">
+    <div class="now">
+      <img id="nowCover" src="https://via.placeholder.com/56x56.png?text=ML" alt="cover">
+    </div>
+    <div class="info">
+      <div id="nowTitle">—</div>
+      <div id="nowArtist" class="muted sm">—</div>
+    </div>
+    <div class="controls">
+      <button id="prev" class="play-btn" aria-label="Oldingi">◀◀</button>
+      <button id="play" class="play-btn" aria-label="O'ynat">▶</button>
+      <button id="next" class="play-btn" aria-label="Keyingi">▶▶</button>
+    </div>
+    <div class="progress">
+      <input id="progress" type="range" min="0" max="100" value="0" aria-label="Ovoz progressi">
+    </div>
+    <div style="width:80px;text-align:right;color:var(--muted);font-size:13px" id="time">0:00</div>
+  </div>
+
+  <!-- Audio element (bitta global, JS bilan boshqariladi) -->
+  <audio id="audio" preload="metadata"></audio>
+
+  <script>
+    /*
+      MusicLife — Home page JS
+      - Oddiy sample data array (keyinchalik serverdan olinsin)
+      - Global player: play/pause, next/prev, progress
+      - Qidiruv bilan filter
+      - Qo'shiq yuklash button (modal emas, demo)
+
+      Izohlar o'zbek tilida: tushunishingiz oson bo'lishi uchun.
+    */
+
+    // Namuna treklar (audio src mp3 uchun placeholder - siz o'zgartiring)
+    const TRACKS = [
+      {id:1,title:'Yuraklar',artist:'Sardor',dur:'3:25',cover:'https://picsum.photos/seed/1/200',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'},
+      {id:2,title:'Tong',artist:'Nilufar',dur:'2:58',cover:'https://picsum.photos/seed/2/200',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'},
+      {id:3,title:'Kecha',artist:'Javlon',dur:'4:02',cover:'https://picsum.photos/seed/3/200',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'},
+      {id:4,title:'Daryo',artist:'Maqsud',dur:'3:12',cover:'https://picsum.photos/seed/4/200',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3'},
+      {id:5,title:'Oqshom',artist:'Dilnoza',dur:'3:45',cover:'https://picsum.photos/seed/5/200',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3'},
+      {id:6,title:'Ritm',artist:'Bek',dur:'2:50',cover:'https://picsum.photos/seed/6/200',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3'},
+      {id:7,title:'Olov',artist:'Laylo',dur:'3:33',cover:'https://picsum.photos/seed/7/200',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3'},
+      {id:8,title:'Yulduz',artist:'Anvar',dur:'4:10',cover:'https://picsum.photos/seed/8/200',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3'},
+      {id:9,title:'Sukut',artist:'Nodira',dur:'3:05',cover:'https://picsum.photos/seed/9/200',src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3'}
+    ];
+
+    const PLAYLISTS = [
+      {id:1,title:'Chill Vibes',cover:'https://picsum.photos/seed/p1/120'},
+      {id:2,title:'Workout',cover:'https://picsum.photos/seed/p2/120'},
+      {id:3,title:'Uzbek Hits',cover:'https://picsum.photos/seed/p3/120'},
+      {id:4,title:'Night Mood',cover:'https://picsum.photos/seed/p4/120'}
+    ];
+
+    const tracksEl = document.getElementById('tracks');
+    const playlistsEl = document.getElementById('playlists');
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('play');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const nowTitle = document.getElementById('nowTitle');
+    const nowArtist = document.getElementById('nowArtist');
+    const nowCover = document.getElementById('nowCover');
+    const progress = document.getElementById('progress');
+    const time = document.getElementById('time');
+    const q = document.getElementById('q');
+    const newList = document.getElementById('newList');
+
+    // Hozirgi trek indeksi
+    let currentIndex = -1;
+    let isPlaying = false;
+
+    // 1) UI ni to'ldirish
+    function renderTracks(list){
+      tracksEl.innerHTML = '';
+      list.forEach((t, idx)=>{
+        const el = document.createElement('div'); el.className='track';
+        el.innerHTML = `
+          <img class="cover" src="${t.cover}" alt="${t.title} cover">
+          <div class="meta">
+            <h4>${t.title}</h4>
+            <p>${t.artist} · ${t.dur}</p>
+          </div>
+          <div class="actions">
+            <button class="play-btn" data-idx="${idx}" aria-label="Play ${t.title}">Play</button>
+            <a class="sm muted" href="#" data-src="${t.src}">Yuklab olish</a>
+          </div>
+        `;
+        tracksEl.appendChild(el);
+      });
+      // Play tugmalariga voqea qo'shamiz
+      document.querySelectorAll('.play-btn').forEach(b=> b.addEventListener('click', onTrackClick));
+    }
+
+    function renderPlaylists(){
+      playlistsEl.innerHTML='';
+      PLAYLISTS.forEach(p=>{
+        const it = document.createElement('div'); it.className='playlist-item';
+        it.innerHTML = `<img src='${p.cover}' alt='${p.title}'><div class='meta'><strong>${p.title}</strong><small>10 ta trek</small></div>`;
+        playlistsEl.appendChild(it);
+      });
+    }
+
+    // Play tugmasi bosilganda
+    function onTrackClick(e){
+      const idx = Number(e.currentTarget.dataset.idx);
+      playIndex(idx);
+    }
+
+    // Indeks bo'yicha o'ynatish
+    function playIndex(idx){
+      const track = TRACKS[idx];
+      if(!track) return;
+      currentIndex = idx;
+      audio.src = track.src;
+      nowTitle.textContent = track.title;
+      nowArtist.textContent = track.artist;
+      nowCover.src = track.cover;
+      audio.play();
+      isPlaying = true; updatePlayBtn();
+    }
+
+    // Play/pause toggle
+    function togglePlay(){
+      if(isPlaying){ audio.pause(); isPlaying=false }
+      else { audio.play(); isPlaying=true }
+      updatePlayBtn();
+    }
+
+    function updatePlayBtn(){ playBtn.textContent = isPlaying ? '▮▮' : '▶' }
+
+    // Progress update
+    audio.addEventListener('timeupdate', ()=>{
+      if(audio.duration){
+        const pct = (audio.currentTime / audio.duration) * 100;
+        progress.value = pct;
+        time.textContent = formatTime(audio.currentTime) + ' / ' + (audio.duration ? formatTime(audio.duration) : '0:00');
+      }
+    });
+
+    progress.addEventListener('input', ()=>{
+      if(audio.duration) audio.currentTime = (progress.value/100) * audio.duration;
+    });
+
+    playBtn.addEventListener('click', togglePlay);
+    prevBtn.addEventListener('click', ()=>{ if(currentIndex>0) playIndex(currentIndex-1) });
+    nextBtn.addEventListener('click', ()=>{ if(currentIndex<TRACKS.length-1) playIndex(currentIndex+1) });
+
+    audio.addEventListener('ended', ()=>{
+      if(currentIndex < TRACKS.length-1) playIndex(currentIndex+1); else { isPlaying=false; updatePlayBtn(); }
+    });
+
+    // Search filter
+    q.addEventListener('input', ()=>{
+      const term = q.value.trim().toLowerCase();
+      const filtered = TRACKS.filter(t=> t.title.toLowerCase().includes(term) || t.artist.toLowerCase().includes(term));
+      renderTracks(filtered);
+    });
+
+    // Helper time format
+    function formatTime(sec){
+      const m = Math.floor(sec/60); const s = Math.floor(sec%60); return m + ':' + String(s).padStart(2,'0');
+    }
+
+    // Demo: "Play Top 10" knopkasi birinchi 3ni yig'ib o'ynaydi
+    document.getElementById('startPlay').addEventListener('click', ()=>{
+      // oddiy demo — birinchi trekni o'ynatadi
+      playIndex(0);
+    });
+
+    // Qo'shiq yuklash (demo): form yoki modal qo'shish mumkin — hozir alert bilan
+    document.getElementById('uploadBtn').addEventListener('click', ()=>{
+      alert('Qo\'shiq yuklash paneli (demo). Keyingi bosqichda admin panelini qo\'shamiz.');
+    });
+
+    // Yangi ro'yxat (demo) — so'nggi 3 trackni ko'rsatamiz
+    newList.textContent = TRACKS.slice(0,3).map(t=> t.title).join(' · ');
+
+    // Initial render
+    renderTracks(TRACKS);
+    renderPlaylists();
+
+    // Accessibility: keyboard shortcuts
+    document.addEventListener('keydown', (e)=>{
+      if(e.key===' ') { e.preventDefault(); togglePlay(); }
+      if(e.key==='ArrowRight') nextBtn.click();
+      if(e.key==='ArrowLeft') prevBtn.click();
+    });
+
+  </script>
+</body>
+</html>
